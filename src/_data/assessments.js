@@ -1,48 +1,38 @@
-/** Landing pages for assessments in the current schedule, not archived sheet rows. */
-module.exports = async function() {
-  const [assignments, schedule] = await Promise.all([
-    require('./assignments')(),
-    require('./schedule')()
-  ]);
-  const byName = new Map(assignments.map(a => [a.name.toLowerCase(), a]));
-  const pages = new Map();
-  for (const section of schedule) {
-    for (const day of section.days || []) {
-      for (const name of [day.topics, ...(day.assignments || [])]) {
-        const match = (name || '').match(/^(Practice Packet|Exam|Workbook)\s+(\d+)(?:\s+Solutions)?$/i);
-        if (!match) continue;
-        const kind = match[1].toLowerCase();
-        const isWorkbook = kind === 'workbook';
-        const isPractice = kind === 'practice packet';
-        const number = match[2].padStart(2, '0');
-        const title = `${isWorkbook ? 'Workbook' : isPractice ? 'Practice Packet' : 'Exam'} ${number}`;
-        const slug = `${isWorkbook ? 'workbook' : isPractice ? 'practice_packet' : 'exam'}_${number}`;
-        if (pages.has(slug)) continue;
-        const link = byName.get(title.toLowerCase())?.link || '';
-        const document = link.match(/^https:\/\/docs\.google\.com\/document\/d\/([A-Za-z0-9_-]+)/);
-        const driveFile = link.match(/^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
-        const slides = link.match(/^https:\/\/docs\.google\.com\/presentation\/d\/([A-Za-z0-9_-]+)/);
-        pages.set(slug, {
-          title, slug, number, isPractice, isWorkbook,
-          date: day.date,
-          link,
-          copyLink: isPractice && document
-            ? `https://docs.google.com/document/d/${document[1]}/copy`
-            : isWorkbook && slides ? `https://docs.google.com/presentation/d/${slides[1]}/copy` : '',
-          pdfLink: slides ? `https://docs.google.com/presentation/d/${slides[1]}/export/pdf` : '',
-          previewLink: document
-            ? `https://docs.google.com/document/d/${document[1]}/preview`
-            : driveFile ? `https://drive.google.com/file/d/${driveFile[1]}/preview`
-            : slides ? `https://docs.google.com/presentation/d/${slides[1]}/embed?start=false&loop=false` : '',
-          solutionsLink: byName.get(`${title.toLowerCase()} solutions`)?.link || '',
-          relatedSlug: `${isPractice || isWorkbook ? 'exam' : 'practice_packet'}_${number}`,
-          submissionLink: ''
-        });
-      }
-    }
-  }
-  for (const page of pages.values()) {
-    page.hasWorkbook = page.isPractice && pages.has(`workbook_${page.number}`);
-  }
-  return [...pages.values()];
-};
+/**
+ * A page for each exam in the schedule and each practice packet (lib/course.js). Exam documents aren't in the
+ * course data, so an exam page says its materials come after the exam; a packet links its document and,
+ * once posted, its solutions.
+ */
+const { course, assignments } = require('../../lib/course.js');
+
+function googleLinks(link) {
+  const document = link.match(/^https:\/\/docs\.google\.com\/document\/d\/([A-Za-z0-9_-]+)/);
+  const driveFile = link.match(/^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+  return {
+    copyLink: document ? `https://docs.google.com/document/d/${document[1]}/copy` : '',
+    previewLink: document ? `https://docs.google.com/document/d/${document[1]}/preview`
+      : driveFile ? `https://drive.google.com/file/d/${driveFile[1]}/preview` : ''
+  };
+}
+
+function weekdayDate(iso) {
+  const [year, month, day] = iso.split('-').map(Number);
+  const weekday = new Date(Date.UTC(year, month - 1, day)).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  return `${weekday} ${iso.slice(5, 7)}/${iso.slice(8, 10)}`;
+}
+
+const exams = course.exams.map((exam, i) => {
+  const number = String(i + 1).padStart(2, '0');
+  return {
+    title: exam.name, slug: `exam_${number}`, number, isPractice: false, date: weekdayDate(exam.date),
+    link: '', copyLink: '', previewLink: '', solutionsLink: '', relatedSlug: `practice_packet_${number}`, submissionLink: ''
+  };
+});
+
+const packets = assignments.filter(a => a.kind === 'packet').map(a => ({
+  title: a.name, slug: `practice_packet_${a.numberStr}`, number: a.numberStr, isPractice: true,
+  date: a.due ? weekdayDate(a.due) : '',
+  link: a.link, ...googleLinks(a.link), solutionsLink: a.solution, relatedSlug: `exam_${a.numberStr}`, submissionLink: ''
+}));
+
+module.exports = [...exams, ...packets];

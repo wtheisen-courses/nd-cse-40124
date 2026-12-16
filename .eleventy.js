@@ -1,7 +1,6 @@
 const markdownIt = require("markdown-it");
 const markdownItAnchor = require("markdown-it-anchor");
 const markdownItFootnote = require("markdown-it-footnote");
-const { lectureIdFor } = require("./lib/lectureId.js");
 
 module.exports = function(eleventyConfig) {
   // Footer copyright year: the year the site was built
@@ -116,24 +115,6 @@ module.exports = function(eleventyConfig) {
         }
       }
 
-      // Lab section
-      const labHours = semesterInfo.lab_times && semesterInfo.lab_times[day];
-      if (labHours) {
-        const parsed = parseOfficeHours(labHours + '|' + (semesterInfo.lab_location || ''));
-        if (parsed) {
-          dayEvents[dayIdx].push({
-            id: 'lab',
-            type: 'lecture',
-            name: 'Lab',
-            time: parsed.time,
-            location: parsed.location,
-            start: parsed.start,
-            end: parsed.end
-          });
-          globalMinStart = Math.min(globalMinStart, parsed.start);
-          globalMaxEnd = Math.max(globalMaxEnd, parsed.end);
-        }
-      }
 
       // Instructor office hours
       const instructor = semesterInfo.Instructor;
@@ -492,25 +473,6 @@ module.exports = function(eleventyConfig) {
     return html;
   });
 
-  // startswith filter - check if string starts with prefix
-  eleventyConfig.addFilter("startswith", function(str, prefix) {
-    if (!str || !prefix) return false;
-    return String(str).startsWith(prefix);
-  });
-
-  // lecture_id_for - convert topic name to lecture ID
-  eleventyConfig.addFilter("lectureIdFor", lectureIdFor);
-
-  // Look up an assignment by display name against the Assignments tab data
-  eleventyConfig.addFilter("findAssignmentByName", function(assignments, name) {
-    if (!Array.isArray(assignments) || !name) return null;
-    const target = String(name).trim().toLowerCase();
-    for (const a of assignments) {
-      if ((a.name || '').trim().toLowerCase() === target) return a;
-    }
-    return null;
-  });
-
   // Get day abbreviation
   eleventyConfig.addFilter("dayAbbrev", function(day) {
     const abbrevs = {
@@ -543,54 +505,6 @@ module.exports = function(eleventyConfig) {
     const term = semesterInfo.Term || '';
     const year = semesterInfo.Year || '';
     return term.substring(0, 2).toLowerCase() + year.slice(-2);
-  });
-
-  // Make assignment ID from name (lowercase, spaces to underscores)
-  eleventyConfig.addFilter("assignmentId", function(name) {
-    if (!name) return '';
-    return name.toLowerCase().split(' ').join('_');
-  });
-
-  // Packets and released exam materials share a landing page with their solutions.
-  eleventyConfig.addFilter("assessmentPage", function(name) {
-    const match = String(name || '').trim().match(/^(Practice Packet|Exam|Workbook)\s+(\d+)(\s+Solutions)?$/i);
-    if (!match) return '';
-    const kind = match[1].toLowerCase().replace(/ /g, '_');
-    const number = match[2].padStart(2, '0');
-    return `${kind}_${number}.html${match[3] ? '#solutions' : ''}`;
-  });
-
-  // A schedule entry like "Lab 03 - sklearn" or "Homework 03 - Taxi" links to lab_03.html / homework_03.html
-  eleventyConfig.addFilter("labPage", function(topic) {
-    const match = String(topic || '').trim().match(/^(Lab|Homework)\s+(\d+)\b/i);
-    return match ? `${match[1].toLowerCase()}_${match[2].padStart(2, '0')}.html` : '';
-  });
-
-  // Get assignment label class based on type
-  eleventyConfig.addFilter("assignmentLabel", function(assignmentId) {
-    if (!assignmentId) return 'caution';
-    const id = assignmentId.toLowerCase();
-    if (id.includes('solutions')) return 'success';
-    if (id.startsWith('reading')) return 'primary';
-    if (id.includes('practice')) return 'success';
-    if (id.startsWith('workbook')) return 'workbook';
-    if (id.includes('exam')) return 'danger';
-    if (id.includes('project')) return 'danger';
-    if (id.includes('primer')) return 'success';
-    return 'caution';
-  });
-
-  // Check if topic is cancelled
-  eleventyConfig.addFilter("isCancelled", function(topic, cancelledDays) {
-    if (!topic) return false;
-    if (topic === 'Office Hours' || topic.startsWith('Cancelled')) return true;
-    if (!cancelledDays || !Array.isArray(cancelledDays)) return false;
-
-    const topicLower = topic.toLowerCase();
-    return cancelledDays.some(cancelled =>
-      topicLower.includes(cancelled.toLowerCase()) ||
-      cancelled.toLowerCase().includes(topicLower)
-    );
   });
 
   // ===== PASSTHROUGH COPY =====

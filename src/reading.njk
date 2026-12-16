@@ -72,8 +72,7 @@ navigation:
 {% if reading.topics | length %}
 <h2>Topics</h2>
 {% for topic in reading.topics %}
-    {% set topic_id = topic | lectureIdFor %}
-    {% set topic_resources = resources[topic_id] if resources[topic_id] else [] %}
+    {% set topic_resources = resources[reading.topicSlugs[loop.index0]] %}
 
     <h3>{{ topic }}</h3>
 
