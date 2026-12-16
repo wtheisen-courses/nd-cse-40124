@@ -48,16 +48,6 @@
                         <dt><i class="fa fa-home"></i> Location</dt>
                         <dd>{{ semesterInfo.class_location if semesterInfo.class_location else 'TBD' }}</dd>
 
-                        {% set lab_times = semesterInfo.lab_times if semesterInfo.lab_times else {} %}
-                        {% if lab_times | length %}
-                        <dt><i class="fa fa-flask"></i> Lab</dt>
-                        <dd>
-                            {% for day, time in lab_times %}
-                                <strong>{{ day | dayAbbrev }}</strong> {{ time }}{% if not loop.last %}, {% endif %}
-                            {% endfor %}
-                            {% if semesterInfo.lab_location %} ({{ semesterInfo.lab_location }}){% endif %}
-                        </dd>
-                        {% endif %}
 
                         <dt><i class="fa fa-slack"></i> Slack</dt>
                         <dd>
