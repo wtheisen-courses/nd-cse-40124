@@ -1,0 +1,1440 @@
+{
+ "course": {
+  "id": "cse-40124",
+  "name": "CSE 40124 · Reinforcement Learning",
+  "title": "Reinforcement Learning",
+  "short": "RL",
+  "term": {
+   "id": "sp27",
+   "name": "Spring 2027",
+   "start": "2027-01-11",
+   "end": "2027-05-07"
+  },
+  "meets": {
+   "days": "MWF",
+   "time": "11:30 AM - 12:20 PM",
+   "room": "246 Debart"
+  },
+  "site": "https://40124.williamtheisen.com"
+ },
+ "staff": [
+  {
+   "name": "Bill Theisen",
+   "netid": "wtheisen",
+   "role": "instructor",
+   "title": "Professor",
+   "hours": [
+    {
+     "day": "Tuesday",
+     "time": "1:00 PM - 5:00 PM",
+     "room": "350 Fitz"
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "name": "Unit 01: Foundations",
+   "unit": 1,
+   "days": [
+    {
+     "date": "2027-01-11",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-bandits",
+     "title": "Multi-Armed Bandits"
+    },
+    {
+     "date": "2027-01-13",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-ucb",
+     "title": "Exploring Smarter: UCB and Thompson Sampling",
+     "due": [
+      "reading-01"
+     ]
+    },
+    {
+     "date": "2027-01-15",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-mdps",
+     "title": "Markov Decision Processes",
+     "due": [
+      "reading-02"
+     ]
+    },
+    {
+     "date": "2027-01-18",
+     "weekday": "Mon",
+     "kind": "off",
+     "title": "MLK Day"
+    },
+    {
+     "date": "2027-01-20",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-bellman",
+     "title": "Value Functions and Bellman Equations"
+    },
+    {
+     "date": "2027-01-22",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-dp",
+     "title": "Policy and Value Iteration",
+     "due": [
+      "reading-03"
+     ]
+    },
+    {
+     "date": "2027-01-25",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-mc",
+     "title": "Monte Carlo Methods",
+     "due": [
+      "reading-04",
+      "hw-01"
+     ]
+    },
+    {
+     "date": "2027-01-27",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-td",
+     "title": "Temporal-Difference Learning",
+     "due": [
+      "reading-05"
+     ]
+    },
+    {
+     "date": "2027-01-29",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-qlearning",
+     "title": "SARSA and Q-Learning"
+    },
+    {
+     "date": "2027-02-01",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-approx",
+     "title": "Function Approximation",
+     "due": [
+      "reading-06",
+      "hw-02"
+     ]
+    },
+    {
+     "date": "2027-02-03",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-dqn",
+     "title": "Deep Q-Networks"
+    },
+    {
+     "date": "2027-02-05",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-dqn-plus",
+     "title": "DQN Improvements"
+    }
+   ]
+  },
+  {
+   "name": "Unit 02: Deep RL",
+   "unit": 2,
+   "days": [
+    {
+     "date": "2027-02-08",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-pg",
+     "title": "Policy Gradients",
+     "due": [
+      "reading-07",
+      "hw-03",
+      "project-proposal"
+     ]
+    },
+    {
+     "date": "2027-02-10",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-reinforce",
+     "title": "REINFORCE and Baselines"
+    },
+    {
+     "date": "2027-02-12",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-ac",
+     "title": "Actor-Critic Methods"
+    },
+    {
+     "date": "2027-02-15",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-gae",
+     "title": "Advantage Estimation",
+     "due": [
+      "reading-08",
+      "hw-04"
+     ]
+    },
+    {
+     "date": "2027-02-17",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-trpo",
+     "title": "Natural Policy Gradient and TRPO"
+    },
+    {
+     "date": "2027-02-19",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-ppo",
+     "title": "Proximal Policy Optimization"
+    },
+    {
+     "date": "2027-02-22",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-offpolicy-ac",
+     "title": "Off-Policy Actor-Critic",
+     "due": [
+      "reading-09",
+      "hw-05"
+     ]
+    },
+    {
+     "date": "2027-02-24",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-sac",
+     "title": "SAC and Maximum Entropy RL"
+    },
+    {
+     "date": "2027-02-26",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-model-based",
+     "title": "Model-Based RL",
+     "due": [
+      "reading-10"
+     ]
+    },
+    {
+     "date": "2027-03-01",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-mcts",
+     "title": "Monte Carlo Tree Search",
+     "due": [
+      "hw-06"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Midterm",
+   "days": [
+    {
+     "date": "2027-03-03",
+     "weekday": "Wed",
+     "kind": "event",
+     "title": "Review 01"
+    },
+    {
+     "date": "2027-03-05",
+     "weekday": "Fri",
+     "kind": "exam",
+     "title": "Exam 01",
+     "due": [
+      "packet-01"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Spring Break",
+   "days": [
+    {
+     "date": "2027-03-08",
+     "weekday": "Mon",
+     "kind": "off",
+     "title": "Spring Break"
+    },
+    {
+     "date": "2027-03-10",
+     "weekday": "Wed",
+     "kind": "off",
+     "title": "Spring Break"
+    },
+    {
+     "date": "2027-03-12",
+     "weekday": "Fri",
+     "kind": "off",
+     "title": "Spring Break"
+    }
+   ]
+  },
+  {
+   "name": "Unit 03: Learning from Data and Preferences",
+   "unit": 3,
+   "days": [
+    {
+     "date": "2027-03-15",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-imitation",
+     "title": "Imitation Learning",
+     "due": [
+      "reading-11",
+      "hw-07"
+     ]
+    },
+    {
+     "date": "2027-03-17",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-offline",
+     "title": "Offline RL"
+    },
+    {
+     "date": "2027-03-19",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-irl",
+     "title": "Reward Modeling and Inverse RL"
+    }
+   ]
+  },
+  {
+   "name": "Unit 04: RL for Language Models",
+   "unit": 4,
+   "days": [
+    {
+     "date": "2027-03-22",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-lm-policies",
+     "title": "Language Models as Policies",
+     "due": [
+      "reading-12",
+      "hw-08",
+      "project-checkpoint"
+     ]
+    },
+    {
+     "date": "2027-03-24",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-rlhf",
+     "title": "RL from Human Feedback"
+    },
+    {
+     "date": "2027-03-26",
+     "weekday": "Fri",
+     "kind": "off",
+     "title": "Good Friday"
+    },
+    {
+     "date": "2027-03-29",
+     "weekday": "Mon",
+     "kind": "off",
+     "title": "Easter Monday"
+    },
+    {
+     "date": "2027-03-31",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-ppo-lm",
+     "title": "PPO for Language Models"
+    },
+    {
+     "date": "2027-04-02",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-dpo",
+     "title": "Direct Preference Optimization",
+     "due": [
+      "reading-13"
+     ]
+    },
+    {
+     "date": "2027-04-05",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-beyond-dpo",
+     "title": "Beyond DPO"
+    },
+    {
+     "date": "2027-04-07",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-rlvr",
+     "title": "RL with Verifiable Rewards",
+     "due": [
+      "reading-14"
+     ]
+    },
+    {
+     "date": "2027-04-09",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-reasoning",
+     "title": "Reasoning Models"
+    },
+    {
+     "date": "2027-04-12",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-reward-hacking",
+     "title": "Reward Hacking and Overoptimization",
+     "due": [
+      "reading-15",
+      "hw-09"
+     ]
+    },
+    {
+     "date": "2027-04-14",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-prm",
+     "title": "Process Rewards and Search"
+    },
+    {
+     "date": "2027-04-16",
+     "weekday": "Fri",
+     "kind": "lecture",
+     "topic": "rl-agentic",
+     "title": "Agentic RL"
+    },
+    {
+     "date": "2027-04-19",
+     "weekday": "Mon",
+     "kind": "lecture",
+     "topic": "rl-rlaif",
+     "title": "RLAIF and Constitutional AI"
+    },
+    {
+     "date": "2027-04-21",
+     "weekday": "Wed",
+     "kind": "lecture",
+     "topic": "rl-frontiers",
+     "title": "Frontiers in RL"
+    }
+   ]
+  },
+  {
+   "name": "Final Project",
+   "days": [
+    {
+     "date": "2027-04-23",
+     "weekday": "Fri",
+     "kind": "event",
+     "title": "Project Presentations"
+    },
+    {
+     "date": "2027-04-26",
+     "weekday": "Mon",
+     "kind": "event",
+     "title": "Project Presentations"
+    },
+    {
+     "date": "2027-04-28",
+     "weekday": "Wed",
+     "kind": "event",
+     "title": "Project Presentations",
+     "due": [
+      "hw-10",
+      "final-project-report"
+     ]
+    }
+   ]
+  }
+ ],
+ "topics": {
+  "rl-bandits": {
+   "title": "Multi-Armed Bandits",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-1",
+     "title": "Sutton & Barto - Chapter 1",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "a-long-peek-into-reinforcement-learning-weng",
+     "title": "A (Long) Peek into Reinforcement Learning (Weng)",
+     "kind": "reading",
+     "link": "https://lilianweng.github.io/posts/2018-02-19-rl-overview/"
+    },
+    {
+     "id": "david-silver-ucl-rl-course",
+     "title": "David Silver - UCL RL Course",
+     "kind": "video",
+     "link": "https://www.davidsilver.uk/teaching/"
+    },
+    {
+     "id": "sutton-barto-chapter-2",
+     "title": "Sutton & Barto - Chapter 2",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "the-multiarmed-bandit-problem-and-its-solutions-weng",
+     "title": "The Multi-Armed Bandit Problem and Its Solutions (Weng)",
+     "kind": "reading",
+     "link": "https://lilianweng.github.io/posts/2018-01-23-multi-armed-bandit/"
+    },
+    {
+     "id": "a-tutorial-on-thompson-sampling-russo-et-al",
+     "title": "A Tutorial on Thompson Sampling (Russo et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1707.02038"
+    }
+   ]
+  },
+  "rl-ucb": {
+   "title": "Exploring Smarter: UCB and Thompson Sampling",
+   "unit": 1,
+   "resources": []
+  },
+  "rl-mdps": {
+   "title": "Markov Decision Processes",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-3",
+     "title": "Sutton & Barto - Chapter 3",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "david-silver-ucl-rl-course-lecture-2",
+     "title": "David Silver - UCL RL Course (Lecture 2)",
+     "kind": "video",
+     "link": "https://www.davidsilver.uk/teaching/"
+    }
+   ]
+  },
+  "rl-bellman": {
+   "title": "Value Functions and Bellman Equations",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-3",
+     "title": "Sutton & Barto - Chapter 3",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "david-silver-ucl-rl-course-lecture-2",
+     "title": "David Silver - UCL RL Course (Lecture 2)",
+     "kind": "video",
+     "link": "https://www.davidsilver.uk/teaching/"
+    }
+   ]
+  },
+  "rl-dp": {
+   "title": "Policy and Value Iteration",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-4",
+     "title": "Sutton & Barto - Chapter 4",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "david-silver-ucl-rl-course-lecture-3",
+     "title": "David Silver - UCL RL Course (Lecture 3)",
+     "kind": "video",
+     "link": "https://www.davidsilver.uk/teaching/"
+    }
+   ]
+  },
+  "rl-mc": {
+   "title": "Monte Carlo Methods",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-5",
+     "title": "Sutton & Barto - Chapter 5",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "david-silver-ucl-rl-course-lectures-45",
+     "title": "David Silver - UCL RL Course (Lectures 4-5)",
+     "kind": "video",
+     "link": "https://www.davidsilver.uk/teaching/"
+    }
+   ]
+  },
+  "rl-td": {
+   "title": "Temporal-Difference Learning",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-6",
+     "title": "Sutton & Barto - Chapter 6",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "david-silver-ucl-rl-course-lecture-4",
+     "title": "David Silver - UCL RL Course (Lecture 4)",
+     "kind": "video",
+     "link": "https://www.davidsilver.uk/teaching/"
+    }
+   ]
+  },
+  "rl-qlearning": {
+   "title": "SARSA and Q-Learning",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-6",
+     "title": "Sutton & Barto - Chapter 6",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "hugging-face-deep-rl-course-unit-2",
+     "title": "Hugging Face Deep RL Course - Unit 2",
+     "kind": "reading",
+     "link": "https://huggingface.co/learn/deep-rl-course/unit2/introduction"
+    }
+   ]
+  },
+  "rl-approx": {
+   "title": "Function Approximation",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "sutton-barto-chapters-9-and-10",
+     "title": "Sutton & Barto - Chapters 9 and 10",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "david-silver-ucl-rl-course-lecture-6",
+     "title": "David Silver - UCL RL Course (Lecture 6)",
+     "kind": "video",
+     "link": "https://www.davidsilver.uk/teaching/"
+    }
+   ]
+  },
+  "rl-dqn": {
+   "title": "Deep Q-Networks",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "playing-atari-with-deep-reinforcement-learning-mnih-et-al",
+     "title": "Playing Atari with Deep Reinforcement Learning (Mnih et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1312.5602",
+     "primary": true
+    },
+    {
+     "id": "hugging-face-deep-rl-course-unit-3",
+     "title": "Hugging Face Deep RL Course - Unit 3",
+     "kind": "reading",
+     "link": "https://huggingface.co/learn/deep-rl-course/unit3/introduction"
+    }
+   ]
+  },
+  "rl-dqn-plus": {
+   "title": "DQN Improvements",
+   "unit": 1,
+   "resources": [
+    {
+     "id": "rainbow-hessel-et-al",
+     "title": "Rainbow (Hessel et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1710.02298",
+     "primary": true
+    },
+    {
+     "id": "double-dqn-van-hasselt-et-al",
+     "title": "Double DQN (van Hasselt et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1509.06461"
+    },
+    {
+     "id": "dueling-networks-wang-et-al",
+     "title": "Dueling Networks (Wang et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1511.06581"
+    },
+    {
+     "id": "prioritized-experience-replay-schaul-et-al",
+     "title": "Prioritized Experience Replay (Schaul et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1511.05952"
+    }
+   ]
+  },
+  "rl-pg": {
+   "title": "Policy Gradients",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "spinning-up-intro-to-policy-optimization",
+     "title": "Spinning Up - Intro to Policy Optimization",
+     "kind": "reading",
+     "link": "https://spinningup.openai.com/en/latest/spinningup/rl_intro3.html",
+     "primary": true
+    },
+    {
+     "id": "policy-gradient-algorithms-weng",
+     "title": "Policy Gradient Algorithms (Weng)",
+     "kind": "reading",
+     "link": "https://lilianweng.github.io/posts/2018-04-08-policy-gradient/"
+    },
+    {
+     "id": "sutton-barto-chapter-13",
+     "title": "Sutton & Barto - Chapter 13",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf"
+    }
+   ]
+  },
+  "rl-reinforce": {
+   "title": "REINFORCE and Baselines",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-13",
+     "title": "Sutton & Barto - Chapter 13",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "deep-rl-pong-from-pixels-karpathy",
+     "title": "Deep RL: Pong from Pixels (Karpathy)",
+     "kind": "reading",
+     "link": "http://karpathy.github.io/2016/05/31/rl/"
+    }
+   ]
+  },
+  "rl-ac": {
+   "title": "Actor-Critic Methods",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "sutton-barto-chapter-13",
+     "title": "Sutton & Barto - Chapter 13",
+     "kind": "reading",
+     "link": "http://incompleteideas.net/book/RLbook2020.pdf",
+     "primary": true
+    },
+    {
+     "id": "asynchronous-methods-for-deep-rl-mnih-et-al",
+     "title": "Asynchronous Methods for Deep RL (Mnih et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1602.01783"
+    }
+   ]
+  },
+  "rl-gae": {
+   "title": "Advantage Estimation",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "generalized-advantage-estimation-schulman-et-al",
+     "title": "Generalized Advantage Estimation (Schulman et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1506.02438",
+     "primary": true
+    }
+   ]
+  },
+  "rl-trpo": {
+   "title": "Natural Policy Gradient and TRPO",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "trust-region-policy-optimization-schulman-et-al",
+     "title": "Trust Region Policy Optimization (Schulman et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1502.05477",
+     "primary": true
+    }
+   ]
+  },
+  "rl-ppo": {
+   "title": "Proximal Policy Optimization",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "proximal-policy-optimization-algorithms-schulman-et-al",
+     "title": "Proximal Policy Optimization Algorithms (Schulman et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1707.06347",
+     "primary": true
+    },
+    {
+     "id": "spinning-up-ppo",
+     "title": "Spinning Up - PPO",
+     "kind": "reading",
+     "link": "https://spinningup.openai.com/en/latest/algorithms/ppo.html"
+    }
+   ]
+  },
+  "rl-offpolicy-ac": {
+   "title": "Off-Policy Actor-Critic",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "ddpg-lillicrap-et-al",
+     "title": "DDPG (Lillicrap et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1509.02971",
+     "primary": true
+    },
+    {
+     "id": "td3-fujimoto-et-al",
+     "title": "TD3 (Fujimoto et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1802.09477"
+    },
+    {
+     "id": "spinning-up-ddpg",
+     "title": "Spinning Up - DDPG",
+     "kind": "reading",
+     "link": "https://spinningup.openai.com/en/latest/algorithms/ddpg.html"
+    }
+   ]
+  },
+  "rl-sac": {
+   "title": "SAC and Maximum Entropy RL",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "soft-actorcritic-haarnoja-et-al",
+     "title": "Soft Actor-Critic (Haarnoja et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1801.01290",
+     "primary": true
+    },
+    {
+     "id": "spinning-up-sac",
+     "title": "Spinning Up - SAC",
+     "kind": "reading",
+     "link": "https://spinningup.openai.com/en/latest/algorithms/sac.html"
+    }
+   ]
+  },
+  "rl-model-based": {
+   "title": "Model-Based RL",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "muzero-schrittwieser-et-al",
+     "title": "MuZero (Schrittwieser et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1911.08265",
+     "primary": true
+    },
+    {
+     "id": "world-models-ha-and-schmidhuber",
+     "title": "World Models (Ha and Schmidhuber)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1803.10122"
+    },
+    {
+     "id": "when-to-trust-your-model-mbpo-janner-et-al",
+     "title": "When to Trust Your Model / MBPO (Janner et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1906.08253"
+    }
+   ]
+  },
+  "rl-mcts": {
+   "title": "Monte Carlo Tree Search",
+   "unit": 2,
+   "resources": [
+    {
+     "id": "alphazero-silver-et-al",
+     "title": "AlphaZero (Silver et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1712.01815",
+     "primary": true
+    }
+   ]
+  },
+  "rl-imitation": {
+   "title": "Imitation Learning",
+   "unit": 3,
+   "resources": [
+    {
+     "id": "dagger-ross-et-al",
+     "title": "DAgger (Ross et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1011.0686",
+     "primary": true
+    },
+    {
+     "id": "offline-rl-tutorial-review-and-perspectives-levine-et-al",
+     "title": "Offline RL: Tutorial, Review, and Perspectives (Levine et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2005.01643"
+    }
+   ]
+  },
+  "rl-offline": {
+   "title": "Offline RL",
+   "unit": 3,
+   "resources": [
+    {
+     "id": "offline-rl-tutorial-review-and-perspectives-levine-et-al",
+     "title": "Offline RL: Tutorial, Review, and Perspectives (Levine et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2005.01643",
+     "primary": true
+    },
+    {
+     "id": "conservative-qlearning-kumar-et-al",
+     "title": "Conservative Q-Learning (Kumar et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2006.04779"
+    }
+   ]
+  },
+  "rl-irl": {
+   "title": "Reward Modeling and Inverse RL",
+   "unit": 3,
+   "resources": [
+    {
+     "id": "deep-rl-from-human-preferences-christiano-et-al",
+     "title": "Deep RL from Human Preferences (Christiano et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1706.03741",
+     "primary": true
+    },
+    {
+     "id": "generative-adversarial-imitation-learning-ho-and-ermon",
+     "title": "Generative Adversarial Imitation Learning (Ho and Ermon)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1606.03476"
+    }
+   ]
+  },
+  "rl-lm-policies": {
+   "title": "Language Models as Policies",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "rlhf-book-lambert",
+     "title": "RLHF Book (Lambert)",
+     "kind": "reading",
+     "link": "https://rlhfbook.com/",
+     "primary": true
+    },
+    {
+     "id": "illustrating-rlhf-hugging-face",
+     "title": "Illustrating RLHF (Hugging Face)",
+     "kind": "reading",
+     "link": "https://huggingface.co/blog/rlhf"
+    }
+   ]
+  },
+  "rl-rlhf": {
+   "title": "RL from Human Feedback",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "learning-to-summarize-from-human-feedback-stiennon-et-al",
+     "title": "Learning to Summarize from Human Feedback (Stiennon et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2009.01325",
+     "primary": true
+    },
+    {
+     "id": "deep-rl-from-human-preferences-christiano-et-al",
+     "title": "Deep RL from Human Preferences (Christiano et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1706.03741"
+    },
+    {
+     "id": "rlhf-book-lambert",
+     "title": "RLHF Book (Lambert)",
+     "kind": "reading",
+     "link": "https://rlhfbook.com/"
+    }
+   ]
+  },
+  "rl-ppo-lm": {
+   "title": "PPO for Language Models",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "instructgpt-ouyang-et-al",
+     "title": "InstructGPT (Ouyang et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2203.02155",
+     "primary": true
+    },
+    {
+     "id": "secrets-of-rlhf-in-llms-part-i-ppo-zheng-et-al",
+     "title": "Secrets of RLHF in LLMs Part I: PPO (Zheng et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2307.04964"
+    }
+   ]
+  },
+  "rl-dpo": {
+   "title": "Direct Preference Optimization",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "direct-preference-optimization-rafailov-et-al",
+     "title": "Direct Preference Optimization (Rafailov et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2305.18290",
+     "primary": true
+    }
+   ]
+  },
+  "rl-beyond-dpo": {
+   "title": "Beyond DPO",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "a-general-theoretical-paradigm-to-understand-learning-from-human-preferences-ipo-azar-et-al",
+     "title": "A General Theoretical Paradigm to Understand Learning from Human Preferences / IPO (Azar et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2310.12036",
+     "primary": true
+    },
+    {
+     "id": "kto-ethayarajh-et-al",
+     "title": "KTO (Ethayarajh et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2402.01306"
+    },
+    {
+     "id": "simpo-meng-et-al",
+     "title": "SimPO (Meng et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2405.14734"
+    },
+    {
+     "id": "orpo-hong-et-al",
+     "title": "ORPO (Hong et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2403.07691"
+    }
+   ]
+  },
+  "rl-rlvr": {
+   "title": "RL with Verifiable Rewards",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "deepseekmath-grpo-shao-et-al",
+     "title": "DeepSeekMath / GRPO (Shao et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2402.03300",
+     "primary": true
+    },
+    {
+     "id": "tulu-3-lambert-et-al",
+     "title": "Tulu 3 (Lambert et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2411.15124"
+    }
+   ]
+  },
+  "rl-reasoning": {
+   "title": "Reasoning Models",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "deepseekr1",
+     "title": "DeepSeek-R1",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2501.12948",
+     "primary": true
+    },
+    {
+     "id": "scaling-llm-testtime-compute-optimally-snell-et-al",
+     "title": "Scaling LLM Test-Time Compute Optimally (Snell et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2408.03314"
+    }
+   ]
+  },
+  "rl-reward-hacking": {
+   "title": "Reward Hacking and Overoptimization",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "scaling-laws-for-reward-model-overoptimization-gao-et-al",
+     "title": "Scaling Laws for Reward Model Overoptimization (Gao et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2210.10760",
+     "primary": true
+    },
+    {
+     "id": "reward-hacking-in-rl-weng",
+     "title": "Reward Hacking in RL (Weng)",
+     "kind": "reading",
+     "link": "https://lilianweng.github.io/posts/2024-11-28-reward-hacking/"
+    },
+    {
+     "id": "concrete-problems-in-ai-safety-amodei-et-al",
+     "title": "Concrete Problems in AI Safety (Amodei et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/1606.06565"
+    }
+   ]
+  },
+  "rl-prm": {
+   "title": "Process Rewards and Search",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "lets-verify-step-by-step-lightman-et-al",
+     "title": "Let's Verify Step by Step (Lightman et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2305.20050",
+     "primary": true
+    },
+    {
+     "id": "process-and-outcomebased-feedback-uesato-et-al",
+     "title": "Process- and Outcome-Based Feedback (Uesato et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2211.14275"
+    }
+   ]
+  },
+  "rl-agentic": {
+   "title": "Agentic RL",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "webgpt-nakano-et-al",
+     "title": "WebGPT (Nakano et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2112.09332",
+     "primary": true
+    }
+   ]
+  },
+  "rl-rlaif": {
+   "title": "RLAIF and Constitutional AI",
+   "unit": 4,
+   "resources": [
+    {
+     "id": "constitutional-ai-bai-et-al",
+     "title": "Constitutional AI (Bai et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2212.08073",
+     "primary": true
+    },
+    {
+     "id": "rlaif-lee-et-al",
+     "title": "RLAIF (Lee et al.)",
+     "kind": "reading",
+     "link": "https://arxiv.org/abs/2309.00267"
+    }
+   ]
+  },
+  "rl-frontiers": {
+   "title": "Frontiers in RL",
+   "unit": 4,
+   "resources": []
+  }
+ },
+ "assignments": [
+  {
+   "id": "hw-01",
+   "kind": "notebook",
+   "title": "Homework 01 - Bandits",
+   "due": "2027-01-25"
+  },
+  {
+   "id": "hw-02",
+   "kind": "notebook",
+   "title": "Homework 02 - FrozenLake",
+   "due": "2027-02-01"
+  },
+  {
+   "id": "hw-03",
+   "kind": "notebook",
+   "title": "Homework 03 - Blackjack and Taxi",
+   "due": "2027-02-08"
+  },
+  {
+   "id": "hw-04",
+   "kind": "notebook",
+   "title": "Homework 04 - Deep Q-Networks",
+   "due": "2027-02-15"
+  },
+  {
+   "id": "hw-05",
+   "kind": "notebook",
+   "title": "Homework 05 - REINFORCE",
+   "due": "2027-02-22"
+  },
+  {
+   "id": "hw-06",
+   "kind": "notebook",
+   "title": "Homework 06 - Actor-Critic",
+   "due": "2027-03-01"
+  },
+  {
+   "id": "hw-07",
+   "kind": "notebook",
+   "title": "Homework 07 - PPO",
+   "due": "2027-03-15"
+  },
+  {
+   "id": "hw-08",
+   "kind": "notebook",
+   "title": "Homework 08 - MCTS and Self-Play",
+   "due": "2027-03-22"
+  },
+  {
+   "id": "hw-09",
+   "kind": "notebook",
+   "title": "Homework 09 - irishQwen Plays Games",
+   "due": "2027-04-12"
+  },
+  {
+   "id": "hw-10",
+   "kind": "notebook",
+   "title": "Homework 10 - Kolkhoz",
+   "due": "2027-04-28"
+  },
+  {
+   "id": "packet-01",
+   "kind": "packet",
+   "title": "Practice Packet 01",
+   "due": "2027-03-05"
+  },
+  {
+   "id": "final-project-report",
+   "kind": "project",
+   "title": "Final Project Report",
+   "due": "2027-04-28",
+   "link": "project.html#report"
+  },
+  {
+   "id": "project-checkpoint",
+   "kind": "project",
+   "title": "Project Checkpoint",
+   "due": "2027-03-22",
+   "link": "project.html#checkpoint"
+  },
+  {
+   "id": "project-proposal",
+   "kind": "project",
+   "title": "Project Proposal",
+   "due": "2027-02-08",
+   "link": "project.html#proposal"
+  },
+  {
+   "id": "reading-01",
+   "kind": "reading",
+   "title": "Reading 01",
+   "due": "2027-01-13",
+   "topics": [
+    "rl-bandits"
+   ]
+  },
+  {
+   "id": "reading-02",
+   "kind": "reading",
+   "title": "Reading 02",
+   "due": "2027-01-15",
+   "topics": [
+    "rl-mdps",
+    "rl-bellman"
+   ]
+  },
+  {
+   "id": "reading-03",
+   "kind": "reading",
+   "title": "Reading 03",
+   "due": "2027-01-22",
+   "topics": [
+    "rl-dp"
+   ]
+  },
+  {
+   "id": "reading-04",
+   "kind": "reading",
+   "title": "Reading 04",
+   "due": "2027-01-25",
+   "topics": [
+    "rl-mc"
+   ]
+  },
+  {
+   "id": "reading-05",
+   "kind": "reading",
+   "title": "Reading 05",
+   "due": "2027-01-27",
+   "topics": [
+    "rl-td",
+    "rl-qlearning"
+   ]
+  },
+  {
+   "id": "reading-06",
+   "kind": "reading",
+   "title": "Reading 06",
+   "due": "2027-02-01",
+   "topics": [
+    "rl-approx",
+    "rl-dqn",
+    "rl-dqn-plus"
+   ]
+  },
+  {
+   "id": "reading-07",
+   "kind": "reading",
+   "title": "Reading 07",
+   "due": "2027-02-08",
+   "topics": [
+    "rl-pg",
+    "rl-reinforce",
+    "rl-ac"
+   ]
+  },
+  {
+   "id": "reading-08",
+   "kind": "reading",
+   "title": "Reading 08",
+   "due": "2027-02-15",
+   "topics": [
+    "rl-gae",
+    "rl-trpo",
+    "rl-ppo"
+   ]
+  },
+  {
+   "id": "reading-09",
+   "kind": "reading",
+   "title": "Reading 09",
+   "due": "2027-02-22",
+   "topics": [
+    "rl-offpolicy-ac",
+    "rl-sac"
+   ]
+  },
+  {
+   "id": "reading-10",
+   "kind": "reading",
+   "title": "Reading 10",
+   "due": "2027-02-26",
+   "topics": [
+    "rl-model-based",
+    "rl-mcts"
+   ]
+  },
+  {
+   "id": "reading-11",
+   "kind": "reading",
+   "title": "Reading 11",
+   "due": "2027-03-15",
+   "topics": [
+    "rl-imitation",
+    "rl-offline",
+    "rl-irl"
+   ]
+  },
+  {
+   "id": "reading-12",
+   "kind": "reading",
+   "title": "Reading 12",
+   "due": "2027-03-22",
+   "topics": [
+    "rl-lm-policies",
+    "rl-rlhf",
+    "rl-ppo-lm"
+   ]
+  },
+  {
+   "id": "reading-13",
+   "kind": "reading",
+   "title": "Reading 13",
+   "due": "2027-04-02",
+   "topics": [
+    "rl-dpo",
+    "rl-beyond-dpo"
+   ]
+  },
+  {
+   "id": "reading-14",
+   "kind": "reading",
+   "title": "Reading 14",
+   "due": "2027-04-07",
+   "topics": [
+    "rl-rlvr",
+    "rl-reasoning"
+   ]
+  },
+  {
+   "id": "reading-15",
+   "kind": "reading",
+   "title": "Reading 15",
+   "due": "2027-04-12",
+   "topics": [
+    "rl-reward-hacking",
+    "rl-prm"
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "name": "Exam 01",
+   "date": "2027-03-05",
+   "topics": [
+    "rl-bandits",
+    "rl-ucb",
+    "rl-mdps",
+    "rl-bellman",
+    "rl-dp",
+    "rl-mc",
+    "rl-td",
+    "rl-qlearning",
+    "rl-approx",
+    "rl-dqn",
+    "rl-dqn-plus",
+    "rl-pg",
+    "rl-reinforce",
+    "rl-ac",
+    "rl-gae",
+    "rl-trpo",
+    "rl-ppo",
+    "rl-offpolicy-ac",
+    "rl-sac",
+    "rl-model-based",
+    "rl-mcts"
+   ],
+   "units": [
+    1,
+    2
+   ]
+  }
+ ]
+}
